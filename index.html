@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>BADARU CALCULATOR</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.app {
+  width: 100%;
+  max-width: 390px;
+  padding: 22px;
+}
+h2 { text-align: center; color: #38bdf8; }
+#display {
+  width: 100%;
+  height: 85px;
+  background: #1e293b;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-size: 32px;
+  text-align: right;
+  padding: 15px;
+  margin: 15px 0;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+button {
+  height: 65px;
+  border: 0;
+  border-radius: 12px;
+  background: #334155;
+  color: white;
+  font-size: 23px;
+}
+button:active { background: #0284c7; }
+.operator { background: #0369a1; }
+.clear { background: #dc2626; }
+.equal { background: #16a34a; }
+footer {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <h2>BADARU CALCULATOR</h2>
+  <input id="display" value="0" readonly>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">AC</button>
+    <button onclick="removeLast()">DEL</button>
+    <button onclick="append('%')">%</button>
+    <button class="operator" onclick="append('/')">÷</button>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button class="operator" onclick="append('*')">×</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button class="operator" onclick="append('-')">−</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button class="operator" onclick="append('+')">+</button>
+
+    <button onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+
+  <footer>Developed by BADARU SMART WORLD</footer>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value) {
+  if (display.value === "0" || display.value === "Error") {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
+}
+
+function clearDisplay() {
+  display.value = "0";
+}
+
+function removeLast() {
+  display.value = display.value.slice(0, -1) || "0";
+}
+
+function calculate() {
+  try {
+    const expression = display.value;
+    if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+      throw new Error("Invalid");
+    }
+    const result = Function('"use strict"; return (' + expression + ')')();
+    if (!Number.isFinite(result)) throw new Error("Invalid");
+    display.value = String(Number(result.toPrecision(12)));
+  } catch {
+    display.value = "Error";
+  }
+}
+</script>
+</body>
+</html>
